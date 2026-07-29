@@ -1,0 +1,1071 @@
+/* English LTR + fonts + home photo/circle fix */
+
+/* FA: Latin/English glyphs → Poppins; Persian glyphs fall back to Yekan/IranSans */
+html[lang="fa"] body {
+  font-family: "Poppins", "iran-sans", Tahoma, sans-serif !important;
+}
+
+html[lang="fa"] .yk,
+html[lang="fa"] .by,
+html[lang="fa"] .pa {
+  font-family: "Poppins", "b-yekan", Tahoma, sans-serif !important;
+}
+
+html[lang="fa"] .sn {
+  font-family: "Poppins", "iran-sans", Tahoma, sans-serif !important;
+}
+
+/* Pure English lines on FA page */
+html[lang="fa"] .logo span,
+html[lang="fa"] #portfolio .profile-top h3,
+html[lang="fa"] #resume .profile-top h3,
+html[lang="fa"] #contact .profile-top h3 {
+  font-family: "Playfair Display", "Poppins", Georgia, serif !important;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* FA home subtitle: Persian font (not Yellowtail) */
+html[lang="fa"] .home-details h2 {
+  font-family: "Poppins", "b-yekan", Tahoma, sans-serif !important;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+/* Desktop: photo flush with logo (left), text flush with menus (right) */
+@media (min-width: 992px) {
+  /* Bootstrap .row clearfix pseudes break flex — hide them */
+  html[lang="fa"] .home-page > .row::before,
+  html[lang="fa"] .home-page > .row::after,
+  html[lang="en"] .home-page > .row::before,
+  html[lang="en"] .home-page > .row::after {
+    display: none !important;
+    content: none !important;
+  }
+  html[lang="fa"] .home-page > .row,
+  html[lang="en"] .home-page > .row {
+    display: flex;
+    align-items: center;
+    direction: ltr; /* keep photo left / text right */
+  }
+  html[lang="fa"] .home-profile,
+  html[lang="en"] .home-profile {
+    padding-left: 35px !important; /* align photo with logo (header-outer 20px) */
+    padding-right: 15px !important;
+  }
+  html[lang="fa"] .home-profile-image,
+  html[lang="en"] .home-profile-image {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+  }
+  html[lang="fa"] .home-details {
+    direction: rtl;
+    padding-top: 20px;
+    padding-right: 39px !important; /* exact flush with first menu (خانه) */
+    padding-left: 15px !important;
+    text-align: right;
+  }
+  html[lang="fa"] .home-details .social {
+    text-align: right;
+  }
+  html[lang="en"] .home-page > .row {
+    justify-content: space-between;
+    gap: 64px;
+  }
+  /* EN desktop: text left (under logo), photo right (under menus) */
+  html[lang="en"] .home-details {
+    order: 1;
+    flex: 0 0 auto;
+    float: none !important;
+    width: auto !important;
+    max-width: 460px;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-top: 48px !important;
+    padding-left: 35px !important; /* flush with logo */
+    padding-right: 0 !important;
+    text-align: left !important;
+  }
+  html[lang="en"] .home-details h1,
+  html[lang="en"] .home-details h2,
+  html[lang="en"] .home-details p,
+  html[lang="en"] .home-details hr,
+  html[lang="en"] .home-details .social {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: left !important;
+  }
+  html[lang="en"] .home-details hr {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+  }
+  html[lang="en"] .home-details .social {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: flex-start !important;
+  }
+  html[lang="en"] .home-details .social li {
+    padding: 0 8px 0 0 !important;
+  }
+  html[lang="en"] .home-profile {
+    order: 2;
+    flex: 0 0 auto;
+    float: none !important;
+    width: auto !important;
+    max-width: 480px;
+    padding-left: 0 !important;
+    padding-right: 35px !important; /* flush with menus */
+  }
+  html[lang="en"] .home-profile-image {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+  }
+  html[lang="en"] .home-profile .home-profile-quick {
+    left: -56px !important; /* toward text (center) */
+    right: auto !important;
+  }
+}
+
+html[lang="en"],
+html[lang="en"] body {
+  direction: ltr !important;
+  font-family: "Poppins", "Open Sans", Arial, sans-serif !important;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+html[lang="en"] .yk,
+html[lang="en"] .by,
+html[lang="en"] .pa,
+html[lang="en"] .sn {
+  font-family: "Poppins", "Open Sans", Arial, sans-serif !important;
+}
+
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] .home-details h1,
+html[lang="en"] .home-details h1 span,
+html[lang="en"] .profile-top h2,
+html[lang="en"] .profile-top h2 span,
+html[lang="en"] .logo span {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+html[lang="en"] .home-details h2 {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Space below panels so blue bottom border stays visible */
+.full-page-cont {
+  padding-bottom: 22px !important;
+}
+.common-inner {
+  margin-bottom: 18px !important;
+}
+.home-page {
+  margin-bottom: 12px !important;
+}
+
+html[lang="en"] [style*="direction"] {
+  direction: ltr !important;
+}
+
+/* ===== Header ===== */
+html[lang="en"] .header-area {
+  direction: ltr !important;
+}
+html[lang="en"] .logo,
+html[lang="en"] .logo span {
+  float: left !important;
+  text-align: left !important;
+}
+html[lang="en"] .navigation-area {
+  float: right !important;
+  direction: ltr !important;
+  text-align: right !important;
+}
+html[lang="en"] .navigation-area ul {
+  direction: ltr !important;
+  text-align: right !important;
+  font-family: "Poppins", sans-serif !important;
+}
+html[lang="en"] .navigation-area ul li {
+  padding: 2px 0 0 24px !important;
+}
+html[lang="en"] .navigation-area ul li i {
+  padding-right: 6px !important;
+  padding-left: 0 !important;
+}
+
+/* ===== Home: lock photo + blue circle so they don't collide ===== */
+html[lang="en"] .home-page,
+html[lang="en"] .home-page .row {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html[lang="en"] .home-profile {
+  position: relative !important;
+  min-height: 560px !important;
+  overflow: visible !important;
+}
+
+html[lang="en"] .home-profile-image {
+  position: relative !important;
+  z-index: 2 !important;
+  display: block !important;
+  float: none !important;
+  margin: 30px 0 0 0 !important;
+  width: 420px !important;
+  height: 420px !important;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+html[lang="en"] .home-profile-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  display: block;
+}
+
+html[lang="en"] .home-profile .home-profile-quick {
+  direction: ltr !important;
+  text-align: center !important;
+  position: absolute !important;
+  z-index: 3 !important;
+  left: -56px !important;
+  right: auto !important;
+  bottom: 20px !important;
+  width: 260px !important;
+  height: 260px !important;
+  max-width: 260px !important;
+  padding: 22px 16px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  line-height: 1.3 !important;
+}
+
+html[lang="en"] .home-profile .home-profile-quick h4 {
+  font-family: "Poppins", sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  margin: 0 0 6px !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+}
+
+html[lang="en"] .home-profile .home-profile-quick p {
+  font-family: "Poppins", sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+  margin: 0 0 8px !important;
+  text-align: center !important;
+  max-height: 78px;
+  overflow: hidden;
+}
+
+html[lang="en"] .home-profile .home-profile-quick .view-profile {
+  font-family: "Poppins", sans-serif !important;
+  font-size: 11px !important;
+  margin: 6px 0 0 !important;
+  padding: 4px 8px !important;
+  text-align: center !important;
+}
+
+html[lang="en"] .home-details,
+html[lang="en"] .home-details h1,
+html[lang="en"] .home-details h2,
+html[lang="en"] .home-details p,
+html[lang="en"] .home-details .social {
+  direction: ltr !important;
+  text-align: left !important;
+}
+html[lang="en"] .home-details {
+  padding-top: 48px !important;
+  padding-left: 35px !important;
+  padding-right: 0 !important;
+  box-sizing: border-box;
+  text-align: left !important;
+}
+html[lang="en"] .home-details h1,
+html[lang="en"] .home-details h2,
+html[lang="en"] .home-details p,
+html[lang="en"] .home-details hr,
+html[lang="en"] .home-details .social {
+  margin-left: 0 !important;
+  text-align: left !important;
+}
+html[lang="en"] .home-details hr {
+  display: block !important;
+  margin-top: 10px !important;
+  margin-bottom: 10px !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+html[lang="en"] .home-details .social {
+  text-align: left !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: flex-start !important;
+}
+html[lang="en"] .home-details .social li {
+  padding: 0 8px 0 0 !important;
+}
+
+/* ===== Inner pages ===== */
+html[lang="en"] .profile-cont,
+html[lang="en"] .profile-col-cont,
+html[lang="en"] .profile-middle-content,
+html[lang="en"] .prof-personal-details,
+html[lang="en"] .prof-personal-details p,
+html[lang="en"] .prof-personal-details h4,
+html[lang="en"] .contact-adress,
+html[lang="en"] .contact-adress p,
+html[lang="en"] .contact-adress h3,
+html[lang="en"] .my-employment,
+html[lang="en"] .my-employment h3,
+html[lang="en"] .employment,
+html[lang="en"] .employment h4,
+html[lang="en"] .employment p,
+html[lang="en"] .skill-area,
+html[lang="en"] .skill-area h4,
+html[lang="en"] .common-inner .col-md-6,
+html[lang="en"] .common-inner .col-md-4,
+html[lang="en"] .common-inner .col-md-8,
+html[lang="en"] .common-inner .col-md-12 {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html[lang="en"] .profile-top {
+  text-align: center !important;
+}
+html[lang="en"] .profile-top .social {
+  text-align: center !important;
+}
+
+html[lang="en"] .text-right,
+html[lang="en"] .text-left {
+  text-align: left !important;
+}
+
+html[lang="en"] .skill-dots {
+  direction: ltr !important;
+  text-align: left !important;
+}
+html[lang="en"] .skill-dots li {
+  direction: ltr !important;
+  text-align: left !important;
+  overflow: hidden;
+}
+html[lang="en"] .skill-dots .title {
+  float: left !important;
+  text-align: left !important;
+  width: 38% !important;
+  margin-right: 8px !important;
+}
+
+/* Skill tech icons (resume) */
+.skill-dots .title {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  width: 38% !important;
+  box-sizing: border-box;
+}
+.skill-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+  vertical-align: middle;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 2px;
+  box-sizing: content-box;
+}
+/* Dark logos (Next.js etc.) need invert on dark theme */
+.skill-icon[src*="nextjs"],
+.skill-icon[src*="socketio"] {
+  filter: brightness(0) invert(1);
+  background: transparent;
+  padding: 1px;
+}
+
+html[lang="en"] .portfolio-gal .mask,
+html[lang="en"] .portfolio-gal h4,
+html[lang="en"] .portfolio-gal p {
+  text-align: center !important;
+}
+
+html[lang="en"] .profile-col-cont .text-center {
+  text-align: center !important;
+}
+
+/* ===== Language switch with flags ===== */
+.header-actions {
+  float: right;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-switch {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 18px;
+  padding: 4px 10px 4px 5px !important;
+  color: #fff !important;
+  font-family: "Poppins", "Raleway", sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.06);
+  transition: background 0.2s ease, border-color 0.2s ease;
+  vertical-align: middle;
+  float: none;
+  margin: 0 8px !important;
+}
+
+.lang-switch:hover {
+  background: rgba(30, 117, 246, 0.25);
+  border-color: #1e75f6 !important;
+  color: #fff !important;
+  text-decoration: none !important;
+}
+
+.lang-flag {
+  display: inline-flex;
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.lang-flag svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lang-code {
+  letter-spacing: 0.04em;
+}
+
+/* Desktop: flag beside menus */
+.lang-switch--desktop {
+  display: inline-flex !important;
+}
+.lang-switch--mobile {
+  display: none !important;
+}
+
+.navigation-area ul {
+  display: inline-block;
+  width: auto !important;
+  vertical-align: middle;
+}
+
+.navigation-area .lang-switch--desktop {
+  display: inline-flex !important;
+  vertical-align: middle;
+  margin: 0 14px 0 14px !important;
+}
+
+/* Desktop nav: menus + flag in one row */
+@media (min-width: 992px) {
+  .navigation-area {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    float: right;
+    width: auto !important;
+    max-width: 78%;
+    margin-right: 4px;
+  }
+  .navigation-area ul {
+    float: none !important;
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    width: auto !important;
+    margin: 0 !important;
+  }
+  .navigation-area .lang-switch--desktop {
+    margin: 0 14px 0 12px !important;
+    flex-shrink: 0;
+  }
+  /* FA desktop: menus on the right (same side as original) */
+  html[lang="fa"] .navigation-area {
+    float: right !important;
+    direction: ltr;
+    justify-content: flex-end;
+  }
+  html[lang="fa"] .navigation-area ul {
+    justify-content: flex-end;
+    direction: rtl; /* keep Persian menu order natural */
+  }
+  /* Flag after menus in RTL reading order (left of menu group) */
+  html[lang="fa"] .navigation-area .lang-switch--desktop {
+    order: -1;
+    margin: 0 12px 0 14px !important;
+  }
+  html[lang="en"] .navigation-area {
+    float: right;
+    justify-content: flex-end;
+  }
+  html[lang="en"] .navigation-area .lang-switch--desktop {
+    margin: 0 14px 0 12px !important;
+  }
+}
+
+html[lang="fa"] .navigation-area {
+  text-align: right;
+}
+html[lang="en"] .navigation-area {
+  text-align: right;
+}
+
+@media (max-width: 991px) {
+  /* Language beside burger; never inside opened menu panel */
+  .navigation-area .lang-switch--desktop,
+  .lang-switch--desktop {
+    display: none !important;
+  }
+  .lang-switch--mobile {
+    display: inline-flex !important;
+    margin: 0 !important;
+  }
+  .header-actions {
+    float: none;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .nav-toggle {
+    float: none !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff !important;
+    font-size: 18px;
+    text-decoration: none !important;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .nav-toggle:hover,
+  .nav-toggle:focus {
+    background: rgba(30, 117, 246, 0.28);
+    border-color: rgba(30, 117, 246, 0.7);
+    color: #fff !important;
+    text-decoration: none !important;
+  }
+  .logo {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    direction: ltr; /* brand left, burger right */
+    position: relative;
+    z-index: 2;
+  }
+  .logo > span {
+    float: none !important;
+  }
+
+  /* Beautified mobile burger panel */
+  .navigation-area {
+    float: none !important;
+    clear: both;
+    position: relative;
+    z-index: 1;
+    width: 100% !important;
+    max-width: 100%;
+    margin: 12px 0 0 0 !important;
+    padding: 10px !important;
+    text-align: center;
+    border-radius: 16px;
+    background: rgba(8, 12, 22, 0.92);
+    border: 1px solid rgba(30, 117, 246, 0.4);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .navigation-area ul {
+    width: 100% !important;
+    float: none !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: inherit;
+  }
+  .navigation-area ul li {
+    display: block !important;
+    width: 100%;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .navigation-area ul li a,
+  .navigation-area ul li a:focus {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 16px !important;
+    border-radius: 12px;
+    font-size: 15px !important;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.92) !important;
+    text-decoration: none !important;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  .navigation-area ul li a i {
+    width: 22px;
+    text-align: center;
+    font-size: 16px;
+    color: #4d94ff;
+    padding: 0 !important;
+  }
+  .navigation-area ul li a:hover,
+  .navigation-area ul li a.active {
+    background: rgba(30, 117, 246, 0.2) !important;
+    color: #fff !important;
+    transform: translateY(-1px);
+  }
+  .navigation-area ul li a.active {
+    box-shadow: inset 3px 0 0 #1e75f6;
+  }
+  html[lang="fa"] .navigation-area {
+    direction: rtl;
+    text-align: right;
+  }
+  html[lang="fa"] .navigation-area ul li a.active {
+    box-shadow: inset -3px 0 0 #1e75f6;
+  }
+  html[lang="en"] .navigation-area,
+  html[lang="en"] .navigation-area ul {
+    direction: ltr;
+    text-align: left !important;
+  }
+  html[lang="en"] .home-page .row,
+  html[lang="en"] .home-details,
+  html[lang="en"] .home-details h1,
+  html[lang="en"] .home-details h2,
+  html[lang="en"] .home-details p,
+  html[lang="en"] .home-details .social {
+    text-align: center !important;
+  }
+  html[lang="en"] .home-details {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+  html[lang="en"] .home-details h1,
+  html[lang="en"] .home-details h2,
+  html[lang="en"] .home-details p,
+  html[lang="en"] .home-details hr,
+  html[lang="en"] .home-details .social {
+    margin-left: 0 !important;
+  }
+  html[lang="en"] .home-details hr {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  html[lang="en"] .home-profile {
+    min-height: 0 !important;
+    text-align: center !important;
+  }
+  html[lang="en"] .home-profile-image {
+    width: min(360px, 85vw) !important;
+    height: min(360px, 85vw) !important;
+    margin: 20px auto 0 !important;
+  }
+  html[lang="en"] .home-profile .home-profile-quick {
+    position: relative !important;
+    right: auto !important;
+    left: auto !important;
+    bottom: auto !important;
+    margin: 28px auto 10px !important;
+    width: 240px !important;
+    height: 240px !important;
+    display: flex !important;
+  }
+  html[lang="en"] .profile-cont,
+  html[lang="en"] .profile-middle-content,
+  html[lang="en"] .prof-personal-details,
+  html[lang="en"] .skill-area,
+  html[lang="en"] .my-employment,
+  html[lang="en"] .contact-adress {
+    text-align: left !important;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  html[lang="en"] .home-profile-image {
+    width: 380px !important;
+    height: 380px !important;
+  }
+  html[lang="en"] .home-profile .home-profile-quick {
+    width: 240px !important;
+    height: 240px !important;
+    left: -40px !important;
+    right: auto !important;
+  }
+}
+
+/* =========================================================
+   Professional polish (subtle, site-wide)
+   ========================================================= */
+html {
+  scroll-behavior: smooth;
+}
+::selection {
+  background: rgba(30, 117, 246, 0.45);
+  color: #fff;
+}
+
+.header-area {
+  z-index: 200 !important;
+}
+.header-outer {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.55) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.navbar-fixed-top .header-outer {
+  background: rgba(0, 0, 0, 0.88) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.logo span {
+  letter-spacing: 0.06em;
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+.logo:hover span {
+  color: #4d94ff;
+}
+
+.navigation-area ul li a {
+  position: relative;
+  transition: color 0.22s ease !important;
+}
+.navigation-area ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: #1e75f6;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s ease;
+  opacity: 0.9;
+}
+.navigation-area ul li a:hover::after,
+.navigation-area ul li a.active::after {
+  transform: scaleX(1);
+}
+
+.lang-switch {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 4px 14px rgba(0, 0, 0, 0.2);
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease !important;
+}
+.lang-switch:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px rgba(30, 117, 246, 0.35), 0 8px 18px rgba(30, 117, 246, 0.18);
+}
+.lang-switch:focus-visible {
+  outline: 2px solid #1e75f6;
+  outline-offset: 3px;
+}
+
+.home-profile-image {
+  /* Mild soft shadow on dark background */
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.35),
+    0 0 28px rgba(160, 185, 230, 0.1) !important;
+  transition: box-shadow 0.3s ease;
+}
+.home-profile-image img {
+  object-fit: cover;
+  object-position: center top;
+}
+.home-profile:hover .home-profile-image {
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.4),
+    0 0 32px rgba(160, 185, 230, 0.14) !important;
+}
+.home-profile .home-profile-quick {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+.home-profile:hover .home-profile-quick {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+.home-profile .home-profile-quick .view-profile {
+  transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease !important;
+}
+.home-profile .home-profile-quick .view-profile:hover {
+  transform: translateY(-1px);
+}
+
+.home-details h1 {
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+.home-details h2 {
+  opacity: 0.95;
+}
+
+/* Intro block: hr width follows title/bio text */
+.home-intro {
+  display: block;
+  max-width: 100%;
+  vertical-align: top;
+}
+.home-intro hr {
+  width: 100% !important;
+  max-width: none !important;
+  display: block !important;
+  height: 3px !important;
+  margin: 14px 0 !important;
+  border: 0 !important;
+  border-radius: 3px;
+  float: none !important;
+  clear: both;
+}
+
+/* FA: intro + social stacked on the right (RTL: flex-start = right edge) */
+html[lang="fa"] .home-details {
+  text-align: right;
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start; /* RTL: start = right — flush with first menu */
+}
+html[lang="fa"] .home-intro {
+  text-align: right;
+  float: none !important;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  align-self: flex-start;
+}
+html[lang="fa"] .home-details > .social {
+  clear: none !important;
+  float: none !important;
+  width: auto !important;
+  margin: 30px 0 0 0 !important;
+  text-align: right !important;
+  align-self: flex-start;
+}
+html[lang="fa"] .home-intro hr {
+  width: 100% !important;
+  background: linear-gradient(
+    to left,
+    rgba(30, 117, 246, 0.55) 0%,
+    rgba(30, 117, 246, 0.3) 65%,
+    rgba(30, 117, 246, 0.14) 100%
+  ) !important;
+}
+
+/* EN: intro + social stacked on the left */
+html[lang="en"] .home-details {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+}
+html[lang="en"] .home-intro {
+  text-align: left;
+  float: none !important;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+}
+html[lang="en"] .home-details > .social {
+  clear: none !important;
+  float: none !important;
+  width: auto !important;
+  margin: 30px 0 0 0 !important;
+  text-align: left !important;
+  align-self: flex-start;
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: flex-start !important;
+}
+html[lang="en"] .home-intro hr {
+  width: 100% !important;
+  background: linear-gradient(
+    to right,
+    rgba(30, 117, 246, 0.55) 0%,
+    rgba(30, 117, 246, 0.3) 65%,
+    rgba(30, 117, 246, 0.14) 100%
+  ) !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* legacy selectors still safe */
+.home-details > hr {
+  display: none;
+}
+
+.home-details .social li a {
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease !important;
+  box-shadow: 0 6px 16px rgba(30, 117, 246, 0.25);
+}
+.home-details .social li a:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 10px 22px rgba(30, 117, 246, 0.4);
+}
+
+.common-inner {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+  border-color: #1e75f6 !important;
+  backdrop-filter: blur(2px);
+}
+.common-image .image-cont {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+.common-image .image-cont img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.profile-top h2 span,
+.profile-top h2 {
+  letter-spacing: -0.01em;
+}
+.profile-top h3 {
+  opacity: 0.9;
+}
+
+.skill-area h4 {
+  letter-spacing: 0.02em;
+}
+.skill-dots li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  padding: 6px 8px;
+  margin-bottom: 4px !important;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+.skill-dots li:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+.skill-dots .title {
+  float: none !important;
+  margin: 0 !important;
+}
+.skill-dots .filled,
+.skill-dots .transparent {
+  transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+}
+.skill-dots li:hover .filled {
+  transform: scale(1.08);
+}
+.skill-icon {
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.skill-dots li:hover .skill-icon {
+  transform: scale(1.12);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.employment {
+  padding: 14px 16px 14px 18px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border-right: 3px solid transparent;
+  transition: background 0.22s ease, border-color 0.22s ease;
+}
+html[lang="en"] .employment {
+  border-right: 0;
+  border-left: 3px solid transparent;
+  padding-left: 16px;
+}
+.employment:hover {
+  background: rgba(30, 117, 246, 0.08);
+  border-color: #1e75f6;
+}
+html[lang="en"] .employment:hover {
+  border-left-color: #1e75f6;
+}
+html[lang="fa"] .employment:hover {
+  border-right-color: #1e75f6;
+}
+
+.portfolio-gal li {
+  transition: transform 0.25s ease;
+}
+.portfolio-gal li:hover {
+  transform: translateY(-3px);
+}
+.portfolio-gal .mask {
+  transition: opacity 0.25s ease !important;
+}
+
+.contact-adress a {
+  color: #7eb6ff !important;
+  transition: color 0.2s ease;
+}
+.contact-adress a:hover {
+  color: #fff !important;
+  text-decoration: underline !important;
+}
+
+@media (max-width: 991px) {
+  .navigation-area ul li a::after {
+    display: none;
+  }
+  .skill-dots li {
+    padding: 8px 4px;
+  }
+}
